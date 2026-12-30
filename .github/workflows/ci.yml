@@ -1,0 +1,24 @@
+name: Offline core validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m showcase.verify --json results/tests.json
+      - run: python -m showcase --json results/showcase.json
+      - run: python -m showcase.report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-engine-results-${{ matrix.python }}
+          path: results/

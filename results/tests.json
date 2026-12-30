@@ -1,0 +1,33 @@
+{
+  "scope": "selected local tests; network connects blocked in test runner; child MCP uses local stdio",
+  "groups": {
+    "core": {
+      "run": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 193
+    },
+    "mcp": {
+      "run": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 37
+    },
+    "public_integration": {
+      "run": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4
+    }
+  },
+  "total": {
+    "run": 234,
+    "passed": 234,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

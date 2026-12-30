@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.db
+*.sqlite*
+*.log
+*.zip
+dist/
+build/
+.local/
+workspace/
+model-config.json
+recent-works.json

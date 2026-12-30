@@ -1,0 +1,387 @@
+{
+  "title": "Story Engine Core Showcase",
+  "mode": "offline / synthetic",
+  "goal_planning": {
+    "scope": "deterministic goal planner on empty synthetic work",
+    "rule_intent": "write_chapter",
+    "steps": [
+      "generate_worldview",
+      "generate_roles",
+      "generate_outline",
+      "generate_timeline",
+      "write_chapter"
+    ],
+    "missing_prerequisites": [
+      "has_worldview",
+      "has_roles",
+      "has_outline",
+      "has_timeline"
+    ]
+  },
+  "scheduling": {
+    "scope": "actual resource batcher and asyncio batch execution; stubbed domain actions",
+    "batches": [
+      [
+        "generate_worldview",
+        "generate_roles"
+      ],
+      [
+        "generate_timeview"
+      ],
+      [
+        "unknown_demo_intent"
+      ]
+    ],
+    "peak_active": 2,
+    "trace": [
+      {
+        "event": "start",
+        "intent": "generate_worldview",
+        "active": 1
+      },
+      {
+        "event": "start",
+        "intent": "generate_roles",
+        "active": 2
+      },
+      {
+        "event": "finish",
+        "intent": "generate_worldview",
+        "active": 1
+      },
+      {
+        "event": "finish",
+        "intent": "generate_roles",
+        "active": 0
+      },
+      {
+        "event": "start",
+        "intent": "generate_timeview",
+        "active": 1
+      },
+      {
+        "event": "finish",
+        "intent": "generate_timeview",
+        "active": 0
+      },
+      {
+        "event": "start",
+        "intent": "unknown_demo_intent",
+        "active": 1
+      },
+      {
+        "event": "finish",
+        "intent": "unknown_demo_intent",
+        "active": 0
+      }
+    ]
+  },
+  "context": {
+    "scope": "actual heuristic token estimator, not provider token counts",
+    "before": 193,
+    "after": 33,
+    "budget": 40,
+    "excluded": [
+      "recent_tool_results"
+    ],
+    "truncated": [],
+    "memory_route": {
+      "L0": 1500,
+      "L1": 800,
+      "L2": 500,
+      "L3": 600,
+      "L4": 500,
+      "L5": 500
+    }
+  },
+  "policy": {
+    "scope": "actual policy class; simulated provider failures",
+    "allow_after_one_failure": true,
+    "allow_after_two_failures": false,
+    "allow_after_reset": true
+  },
+  "checkpoint": {
+    "scope": "mocked domain stages, real executor/checkpoint IO; no LLM/network",
+    "cases": [
+      {
+        "stage": "preparation",
+        "exception": "RuntimeError",
+        "success": true,
+        "before": [
+          "preparation"
+        ],
+        "resumed": [
+          "preparation",
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 0,
+        "reexecuted": 5
+      },
+      {
+        "stage": "preparation",
+        "exception": "TimeoutError",
+        "success": true,
+        "before": [
+          "preparation"
+        ],
+        "resumed": [
+          "preparation",
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 0,
+        "reexecuted": 5
+      },
+      {
+        "stage": "preparation",
+        "exception": "ConnectionError",
+        "success": true,
+        "before": [
+          "preparation"
+        ],
+        "resumed": [
+          "preparation",
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 0,
+        "reexecuted": 5
+      },
+      {
+        "stage": "planning",
+        "exception": "RuntimeError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning"
+        ],
+        "resumed": [
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 1,
+        "reexecuted": 4
+      },
+      {
+        "stage": "planning",
+        "exception": "TimeoutError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning"
+        ],
+        "resumed": [
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 1,
+        "reexecuted": 4
+      },
+      {
+        "stage": "planning",
+        "exception": "ConnectionError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning"
+        ],
+        "resumed": [
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 1,
+        "reexecuted": 4
+      },
+      {
+        "stage": "context",
+        "exception": "RuntimeError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context"
+        ],
+        "resumed": [
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 2,
+        "reexecuted": 3
+      },
+      {
+        "stage": "context",
+        "exception": "TimeoutError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context"
+        ],
+        "resumed": [
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 2,
+        "reexecuted": 3
+      },
+      {
+        "stage": "context",
+        "exception": "ConnectionError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context"
+        ],
+        "resumed": [
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 2,
+        "reexecuted": 3
+      },
+      {
+        "stage": "writing",
+        "exception": "RuntimeError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context",
+          "writing"
+        ],
+        "resumed": [
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 3,
+        "reexecuted": 2
+      },
+      {
+        "stage": "writing",
+        "exception": "TimeoutError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context",
+          "writing"
+        ],
+        "resumed": [
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 3,
+        "reexecuted": 2
+      },
+      {
+        "stage": "writing",
+        "exception": "ConnectionError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context",
+          "writing"
+        ],
+        "resumed": [
+          "writing",
+          "postprocess"
+        ],
+        "skipped": 3,
+        "reexecuted": 2
+      },
+      {
+        "stage": "postprocess",
+        "exception": "RuntimeError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "resumed": [
+          "postprocess"
+        ],
+        "skipped": 4,
+        "reexecuted": 1
+      },
+      {
+        "stage": "postprocess",
+        "exception": "TimeoutError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "resumed": [
+          "postprocess"
+        ],
+        "skipped": 4,
+        "reexecuted": 1
+      },
+      {
+        "stage": "postprocess",
+        "exception": "ConnectionError",
+        "success": true,
+        "before": [
+          "preparation",
+          "planning",
+          "context",
+          "writing",
+          "postprocess"
+        ],
+        "resumed": [
+          "postprocess"
+        ],
+        "skipped": 4,
+        "reexecuted": 1
+      }
+    ],
+    "total": 15,
+    "successful": 15,
+    "repeat_stage_executions_avoided": 30,
+    "full_restart_baseline": 75,
+    "avoided_fraction": 0.4
+  },
+  "mcp": {
+    "scope": "actual MCP stdio subprocess, synthetic workspace, no model",
+    "tools": [
+      "check_consistency",
+      "list_works",
+      "list_chapters",
+      "get_chapter",
+      "read_canon",
+      "prepare_chapter_context",
+      "sync_facts"
+    ],
+    "candidate_counts": {
+      "money": 0,
+      "dates": 1,
+      "times": 1
+    },
+    "outside_workspace_rejected": true,
+    "write_by_default_rejected": true
+  }
+}
